@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STORYVERSE AI - Generate Story</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/generate.css') }}">
+</head>
+
+<body>
+
+  <header class="navbar glass wrap">
+    <a class="logo" href="{{ url_for('home') }}">
+      <i data-lucide="book-open"></i> STORYVERSE AI
+    </a>
+
+    <nav>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a class="active" href="{{ url_for('generate') }}">Generate Story</a>
+      <a href="{{ url_for('history') }}">History</a>
+    </nav>
+
+    <a class="btn btn-primary" href="#story-form">Get Started</a>
+  </header>
+
+
+  <main class="wrap">
+
+    <div class="page-head">
+      <h1>Generate Your <span>Story</span></h1>
+      <p>Turn Your Imagination Into Reality</p>
+    </div>
+
+
+    <div class="layout">
+
+      <!-- STORY FORM -->
+
+      <form
+        class="glass story-form"
+        id="story-form"
+        action="{{ url_for('generate_story') }}"
+        method="POST"
+      >
+
+        <label>
+          Enter your story idea
+
+          <textarea
+            name="story_idea"
+            rows="6"
+            required
+            placeholder="Example: A lost clockmaker discovers a city inside an antique watch..."
+          ></textarea>
+        </label>
+
+
+        <h3>Story Settings</h3>
+
+        <div class="row">
+
+          <label>
+            Story Genre
+
+            <select name="genre">
+              <option>Fantasy</option>
+              <option>Mystery</option>
+              <option>Adventure</option>
+              <option>Sci-Fi</option>
+              <option>Romance</option>
+              <option>Horror</option>
+            </select>
+          </label>
+
+
+          <label>
+            Target Audience
+
+            <select name="audience">
+              <option>Children</option>
+              <option selected>Young Adult</option>
+              <option>Adult</option>
+            </select>
+          </label>
+
+
+          <label>
+            Story Length
+
+            <select name="length">
+              <option>Short</option>
+              <option selected>Medium</option>
+              <option>Long</option>
+            </select>
+          </label>
+
+
+          <label>
+            Story Language
+
+            <select name="language">
+              <option>English</option>
+              <option>Tamil</option>
+            </select>
+          </label>
+
+        </div>
+
+
+        <details>
+
+          <summary>Advanced Options</summary>
+
+          <div class="row">
+
+            <label>
+              Number of Characters
+
+              <input
+                type="number"
+                name="characters"
+                min="1"
+                max="10"
+                value="3"
+              >
+            </label>
+
+
+            <label>
+              Story Tone
+
+              <select name="tone">
+                <option>Funny</option>
+                <option>Emotional</option>
+                <option>Suspenseful</option>
+                <option>Inspirational</option>
+              </select>
+            </label>
+
+
+            <label class="full">
+              Story Theme
+
+              <input
+                type="text"
+                name="theme"
+                placeholder="Friendship, courage, family..."
+              >
+            </label>
+
+          </div>
+
+        </details>
+
+
+        <button class="btn btn-primary" type="submit" id="generate-button">
+          Generate My Story ✨
+        </button>
+
+
+        <div class="loader" id="loader" hidden>
+          <span class="spinner"></span>
+          <p id="status" role="status"></p>
+        </div>
+
+      </form>
+
+
+      <!-- STORY GENERATION TIPS -->
+
+      <aside class="glass tips">
+
+        <h3>Story Generation Tips</h3>
+
+        <h4>How to write a good story idea</h4>
+
+        <ul>
+          <li>Name a main character.</li>
+          <li>Give them a goal or a problem.</li>
+          <li>Mention where it happens.</li>
+        </ul>
+
+        <h4>Tips for better AI-generated stories</h4>
+
+        <ul>
+          <li>Pick a genre and tone that match.</li>
+          <li>Add one clear theme.</li>
+          <li>Keep characters few for short stories.</li>
+        </ul>
+
+      </aside>
+
+    </div>
+
+
+    <!-- AI PROCESSING INFORMATION -->
+
+    <h2>AI Processing Information</h2>
+
+    <ol class="steps process">
+
+      <li>
+        <span class="step-icon">
+          <i data-lucide="tag"></i>
+        </span>
+        <p>Input Classification</p>
+      </li>
+
+      <li>
+        <span class="step-icon">
+          <i data-lucide="shield"></i>
+        </span>
+        <p>Content Moderation</p>
+      </li>
+
+      <li>
+        <span class="step-icon">
+          <i data-lucide="square-terminal"></i>
+        </span>
+        <p>Prompt Engineering</p>
+      </li>
+
+      <li>
+        <span class="step-icon">
+          <i data-lucide="wand-2"></i>
+        </span>
+        <p>AI Story Generation</p>
+      </li>
+
+      <li>
+        <span class="step-icon">
+          <i data-lucide="shield-check"></i>
+        </span>
+        <p>Story Validation</p>
+      </li>
+
+    </ol>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="wrap footer-grid">
+
+      <div>
+        <a class="logo" href="{{ url_for('home') }}">
+          <i data-lucide="book-open"></i> STORYVERSE AI
+        </a>
+
+        <p>Where imagination becomes story</p>
+      </div>
+
+
+      <div>
+
+        <h4>Navigation</h4>
+
+        <div class="links">
+          <a href="{{ url_for('home') }}">Home</a>
+          <a href="{{ url_for('generate') }}">Generate Story</a>
+          <a href="{{ url_for('about') }}">About</a>
+          <a href="{{ url_for('history') }}">History</a>
+        </div>
+
+      </div>
+
+
+      <div class="project">
+
+        <h4>Project Information</h4>
+
+        <p>
+          An AI story generator that classifies, moderates,
+          writes and validates stories.
+        </p>
+
+      </div>
+
+    </div>
+
+    <p class="copy wrap">
+      © 2026 STORYVERSE AI. All rights reserved.
+    </p>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+
+    const form = document.getElementById("story-form");
+
+    const loader = document.getElementById("loader");
+
+    const status = document.getElementById("status");
+
+    const button = document.getElementById("generate-button");
+
+
+    // Fill values sent from the home page
+
+    new URLSearchParams(location.search).forEach((value, key) => {
+
+      if (form.elements[key]) {
+        form.elements[key].value = value;
+      }
+
+    });
+
+
+    // Real Flask Backend Submission
+
+    form.addEventListener("submit", function () {
+
+      button.disabled = true;
+
+      loader.hidden = false;
+
+      loader.classList.remove("done");
+
+      status.textContent = "Generating your story... Please wait.";
+
+      // Do not prevent the form submission.
+      // The browser sends the form data to Flask.
+
+    });
+
+
+    // Initialize Icons
+
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+  </script>
+
+</body>
+</html>

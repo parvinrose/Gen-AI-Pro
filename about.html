@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STORYVERSE AI - About</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+</head>
+<body>
+  <header class="navbar glass wrap">
+    <a class="logo" href="home.html"><i data-lucide="book-open"></i> STORYVERSE AI</a>
+    <nav>
+      <a href="home.html">Home</a>
+      <a class="active" href="about.html">About</a>
+      <a href="generate.html">Generate Story</a>
+      <a href="history.html">History</a>
+    </nav>
+    <a class="btn btn-primary" href="generate.html">Get Started</a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>About <span>STORYVERSE AI</span></h1>
+        <p>STORYVERSE AI is a storytelling platform that turns a simple idea into a complete story using Generative AI. Choose a genre and audience, and get a story made for you.</p>
+      </div>
+      <img src="images/story2.jpg" alt="Squirrel reading a book on a tree branch">
+    </section>
+
+    <h2>Our Vision &amp; Mission</h2>
+    <div class="duo">
+      <article class="glass"><h3>Our Vision</h3><p>A world where anyone can bring their imagination to life, no writing experience needed.</p></article>
+      <article class="glass"><h3>Our Mission</h3><p>To make story creation simple, safe and enjoyable for children, young adults and grown-ups.</p></article>
+    </div>
+
+    <h2>How It Works</h2>
+    <ol class="steps">
+      <li><span class="step-icon"><i data-lucide="square-terminal"></i></span><p><b>01.</b> Enter Your Idea</p></li>
+      <li><span class="step-icon"><i data-lucide="wand-2"></i></span><p><b>02.</b> AI Creates Your Story</p></li>
+      <li><span class="step-icon"><i data-lucide="shield-check"></i></span><p><b>03.</b> Validate Your Story</p></li>
+      <li><span class="step-icon"><i data-lucide="book-open"></i></span><p><b>04.</b> Enjoy Your Story</p></li>
+    </ol>
+
+    <h2>AI Technologies</h2>
+    <div class="features">
+      <article class="glass feature"><span class="feature-icon"><i data-lucide="brain"></i></span><div><h3>Generative AI</h3><p>A large language model writes the plot, characters and dialogue.</p></div></article>
+      <article class="glass feature"><span class="feature-icon"><i data-lucide="tag"></i></span><div><h3>Natural Language Processing</h3><p>Understands your idea and classifies genre and tone.</p></div></article>
+      <article class="glass feature"><span class="feature-icon"><i data-lucide="shield"></i></span><div><h3>Content Moderation</h3><p>Screens stories so they suit the chosen audience.</p></div></article>
+    </div>
+
+    <h2>Key Features</h2>
+    <div class="features">
+      <article class="glass feature"><span class="feature-icon"><i data-lucide="wand-2"></i></span><div><h3>Story Generation</h3><p>Create a story from a single line.</p></div></article>
+      <article class="glass feature"><span class="feature-icon"><i data-lucide="circle-check"></i></span><div><h3>Story Validation</h3><p>Check quality and consistency.</p></div></article>
+      <article class="glass feature"><span class="feature-icon"><i data-lucide="bookmark"></i></span><div><h3>Saving &amp; History</h3><p>Reread your stories anytime.</p></div></article>
+    </div>
+
+    <h2>Why Choose STORYVERSE AI</h2>
+    <div class="features">
+      <article class="glass feature"><span class="feature-icon"><i data-lucide="zap"></i></span><div><h3>Quick</h3><p>Go from idea to draft in moments.</p></div></article>
+      <article class="glass feature"><span class="feature-icon"><i data-lucide="users"></i></span><div><h3>For Every Age</h3><p>Pick the audience that fits the reader.</p></div></article>
+      <article class="glass feature"><span class="feature-icon"><i data-lucide="mouse-pointer-click"></i></span><div><h3>Easy to Use</h3><p>No prompts to learn, just type your idea.</p></div></article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><a class="logo" href="home.html"><i data-lucide="book-open"></i> STORYVERSE AI</a><p>Where imagination becomes story</p></div>
+      <div><h4>Navigation</h4><div class="links"><a href="home.html">Home</a><a href="generate.html">Generate Story</a><a href="about.html">About</a><a href="history.html">History</a></div></div>
+      <div><h4>Contact</h4><p>Tel: +00 0000 000 000</p><p>Email: info@storyverse.com</p></div>
+      <div><h4>Follow Us</h4><div class="social"><a href="#" aria-label="facebook"><i data-lucide="facebook"></i></a><a href="#" aria-label="twitter"><i data-lucide="twitter"></i></a><a href="#" aria-label="instagram"><i data-lucide="instagram"></i></a><a href="#" aria-label="linkedin"><i data-lucide="linkedin"></i></a></div></div>
+    </div>
+    <p class="copy wrap">© 2026 STORYVERSE AI. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

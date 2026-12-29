@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STORYVERSE AI - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+<body>
+  <header class="navbar glass wrap">
+    <a class="logo" href="home.html"><i data-lucide="book-open"></i> STORYVERSE AI</a>
+    <nav>
+      <a class="active" href="home.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="generate.html">Generate Story</a>
+      <a href="history.html">History</a>
+    </nav>
+    <a class="btn btn-primary" href="generate.html">Get Started</a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Where Every<br><span>Imagination</span><br>Becomes a <span>Story</span></h1>
+        <p>Transform your imagination into beautiful stories with the power of Generative AI. Create unique adventures, unforgettable characters and magical worlds.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="generate.html">Generate Your Story ✨</a>
+          <a class="btn btn-outline" href="about.html">Explore STORYVERSE <i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+      <img src="{{ url_for('serve_images', filename='an.jpg') }}"
+     alt="Smiling girl reading among soft toys and warm lanterns">
+    </section>
+
+    <form class="generator glass" action="generate.html" method="get">
+      <label class="idea">Enter Your Story Idea
+        <input type="text" name="idea" placeholder="A lost clockmaker discovers a city inside an antique watch..." required>
+      </label>
+      <label>Story Genre
+        <select name="genre"><option>Fantasy</option><option>Mystery</option><option>Adventure</option><option>Sci-Fi</option></select>
+      </label>
+      <label>Target Audience
+        <select name="audience"><option>Young Adult</option><option>Children</option><option>Adult</option></select>
+      </label>
+      <button class="btn btn-primary" type="submit">Generate Story <i data-lucide="wand-2"></i></button>
+    </form>
+
+    <h2>How Storyverse Works</h2>
+    <ol class="steps">
+      <li><span class="step-icon"><i data-lucide="square-terminal"></i></span><p><b>01.</b> Enter Your Idea</p></li>
+      <li><span class="step-icon"><i data-lucide="wand-2"></i></span><p><b>02.</b> AI Creates Your Story</p></li>
+      <li><span class="step-icon"><i data-lucide="shield-check"></i></span><p><b>03.</b> Validate Your Story</p></li>
+      <li><span class="step-icon"><i data-lucide="book-open"></i></span><p><b>04.</b> Enjoy Your Story</p></li>
+    </ol>
+
+    <h2>Powered by Intelligent Storytelling AI</h2>
+    <div class="features">
+      <article class="glass feature"><span class="feature-icon"><i data-lucide="wand-2"></i></span><div><h3>AI Story Generation</h3><p>Turns your idea into rich plots, characters and worlds.</p></div></article>
+      <article class="glass feature"><span class="feature-icon"><i data-lucide="tag"></i></span><div><h3>Smart Story Classification</h3><p>Tags genre and tone automatically.</p></div></article>
+      <article class="glass feature"><span class="feature-icon"><i data-lucide="shield"></i></span><div><h3>AI Content Moderation</h3><p>Keeps stories family-safe for every audience.</p></div></article>
+      <article class="glass feature"><span class="feature-icon"><i data-lucide="circle-check"></i></span><div><h3>Intelligent Story Validation</h3><p>Checks quality and consistency before you read.</p></div></article>
+      <article class="glass feature"><span class="feature-icon"><i data-lucide="feather"></i></span><div><h3>Creative Story Writing</h3><p>Guided, interactive writing with no limits.</p></div></article>
+      <article class="glass feature"><span class="feature-icon"><i data-lucide="bookmark"></i></span><div><h3>Story Saving &amp; History</h3><p>Save stories and reread them anytime.</p></div></article>
+    </div>
+
+    <h2>Featured Stories</h2>
+    <div class="stories">
+      <article class="glass story">
+        <div class="cover">
+    <img src="{{ url_for('serve_images', filename='an5.jpg') }}"
+         alt="The Little House Under the Moon">
+    <span class="badge">Bedtime Stories</span>
+</div>
+        <h3>The Little House Under the Moon</h3>
+        <p class="tags"><span>Fantasy</span><span>Bedtime</span></p>
+        <a class="btn btn-small" href="#">Read Sample <i data-lucide="arrow-right"></i></a>
+      </article>
+      <article class="glass story">
+        <div class="cover">
+    <img src="{{ url_for('serve_images', filename='an2.jpg') }}"
+         alt="The Squirrel Who Loved Books">
+    <span class="badge">Animal Tales</span>
+</div>
+        <h3>The Squirrel Who Loved Books</h3>
+        <p class="tags"><span>Animals</span><span>Learning</span></p>
+        <a class="btn btn-small" href="#">Read Sample <i data-lucide="arrow-right"></i></a>
+      </article>
+      <article class="glass story">
+       <div class="cover">
+    <img src="{{ url_for('serve_images', filename='an3.jpg') }}"
+         alt="The Princess and the Golden Ball">
+    <span class="badge">Magical Kingdom</span>
+</div>
+        <h3>The Princess and the Golden Ball</h3>
+        <p class="tags"><span>Fantasy</span><span>Fairy Tale</span></p>
+        <a class="btn btn-small" href="#">Read Sample <i data-lucide="arrow-right"></i></a>
+      </article>
+      <article class="glass story">
+        <div class="cover">
+    <img src="{{ url_for('serve_images', filename='an4.jpg') }}"
+         alt="Friends of the Savanna">
+    <span class="badge">Jungle Adventures</span>
+</div>
+        <h3>Friends of the Savanna</h3>
+        <p class="tags"><span>Adventure</span><span>Friendship</span></p>
+        <a class="btn btn-small" href="#">Read Sample <i data-lucide="arrow-right"></i></a>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><a class="logo" href="home.html"><i data-lucide="book-open"></i> STORYVERSE AI</a><p>Where imagination becomes story</p></div>
+      <div><h4>Navigation</h4><div class="links"><a href="home.html">Home</a><a href="generate.html">Generate Story</a><a href="about.html">About</a><a href="history.html">History</a></div></div>
+      <div><h4>Contact</h4><p>Tel: +00 0000 000 000</p><p>Email: info@storyverse.com</p></div>
+      <div><h4>Follow Us</h4><div class="social"><a href="#" aria-label="facebook"><i data-lucide="facebook"></i></a><a href="#" aria-label="twitter"><i data-lucide="twitter"></i></a><a href="#" aria-label="instagram"><i data-lucide="instagram"></i></a><a href="#" aria-label="linkedin"><i data-lucide="linkedin"></i></a></div></div>
+    </div>
+    <p class="copy wrap">© 2026 STORYVERSE AI. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

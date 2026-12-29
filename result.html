@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STORYVERSE AI - Result</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/result.css') }}">
+</head>
+<body>
+  <header class="navbar glass wrap">
+    <a class="logo" href="home.html"><i data-lucide="book-open"></i> STORYVERSE AI</a>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="about.html">About</a>
+      <a class="active" href="generate.html">Generate Story</a>
+      <a href="history.html">History</a>
+    </nav>
+    <a class="btn btn-primary" href="generate.html">Get Started</a>
+  </header>
+
+  <main class="wrap">
+    <div class="success">
+      <i data-lucide="circle-check"></i>
+      <h1>Story Generated <span>Successfully!</span></h1>
+    </div>
+
+    <section class="glass card info"><h3>Story Information</h3>
+      <dl>
+        <dt>Title</dt><dd id="title">The Lantern of Little Hollow</dd>
+        <dt>Genre</dt><dd id="genre">Fantasy</dd>
+        <dt>Audience</dt><dd id="audience">Young Adult</dd>
+        <dt>Length</dt><dd id="length">Short</dd>
+        <dt>Language</dt><dd id="language">English</dd>
+      </dl>
+    </section>
+
+    <article class="glass card story gap" id="story">
+      <h3>Generated Story</h3>
+      <h4>Chapter 1: The Dark Night</h4>
+      <p>Every evening, Mira lit the old lantern outside her grandmother’s cottage. One night the flame turned blue and whispered her name.</p>
+      <p>Beyond the garden, the stars were going out one by one. Pip, a small and very nervous fox, said the moon had lost its light.</p>
+      <h4>Chapter 2: The Shared Flame</h4>
+      <p>Mira and Pip climbed Whisper Hill. The lantern could wake the moon, but only if someone shared a happy memory with it.</p>
+      <p>Mira told it about her grandmother’s songs. The flame leapt into the sky, and the whole village woke to silver light.</p>
+      <h4>Characters</h4>
+      <p>Mira (brave village girl), Pip (nervous fox), Grandmother (keeper of songs)</p>
+    </article>
+
+    <div class="grid gap">
+      <section class="glass card"><h3>AI Classification</h3><dl><dt>Category</dt><dd>Fiction</dd><dt>Type</dt><dd>Adventure tale</dd><dt>Tone</dt><dd>Inspirational</dd><dt>Theme</dt><dd>Courage and memory</dd></dl></section>
+      <section class="glass card"><h3>Content Moderation</h3><dl><dt>Safety Status</dt><dd>Safe</dd><dt>Result</dt><dd>No harmful content found</dd></dl></section>
+      <section class="glass card"><h3>Story Validation</h3><dl><dt>Status</dt><dd>Passed</dd><dt>Quality Score</dt><dd>92 / 100</dd><dt>Consistency</dt><dd>Passed</dd><dt>Feedback</dt><dd>Clear plot and a warm ending</dd></dl></section>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="save">Save Story</button>
+      <button class="btn outline" id="download">Download Story</button>
+      <a class="btn outline" href="generate.html">Generate Another Story</a>
+      <a class="btn outline" href="home.html">Back to Home</a>
+    </div>
+    <p id="msg" role="status"></p>
+
+    <h2>AI Processing Summary</h2>
+    <ol class="steps">
+      <li><span class="step-icon"><i data-lucide="tag"></i></span><p>Input Classification<br><b>Completed</b></p></li>
+      <li><span class="step-icon"><i data-lucide="shield"></i></span><p>Content Moderation<br><b>Completed</b></p></li>
+      <li><span class="step-icon"><i data-lucide="square-terminal"></i></span><p>Prompt Engineering<br><b>Completed</b></p></li>
+      <li><span class="step-icon"><i data-lucide="wand-2"></i></span><p>Story Generation<br><b>Completed</b></p></li>
+      <li><span class="step-icon"><i data-lucide="shield-check"></i></span><p>Story Validation<br><b>Completed</b></p></li>
+    </ol>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><a class="logo" href="home.html"><i data-lucide="book-open"></i> STORYVERSE AI</a><p>Where imagination becomes story</p></div>
+      <div><h4>Navigation</h4><div class="links"><a href="home.html">Home</a><a href="generate.html">Generate Story</a><a href="about.html">About</a><a href="history.html">History</a></div></div>
+      <div class="project"><h4>Project Information</h4><p>An AI story generator that classifies, moderates, writes and validates stories.</p></div>
+    </div>
+    <p class="copy wrap">© 2026 STORYVERSE AI. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    ['genre', 'audience', 'length', 'language'].forEach((key) => {
+      if (params.get(key)) $(key).textContent = params.get(key);
+    });
+
+    const storyText = () => $('title').textContent + '\n\n' + $('story').innerText;
+
+    $('save').addEventListener('click', () => {
+      const saved = JSON.parse(localStorage.getItem('stories') || '[]');
+      if (!saved.some((s) => s.title === $('title').textContent)) {
+        saved.push({ title: $('title').textContent, genre: $('genre').textContent, text: storyText() });
+        localStorage.setItem('stories', JSON.stringify(saved));
+      }
+      $('msg').textContent = 'Story saved.';
+    });
+
+    $('download').addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob([storyText()], { type: 'text/plain' }));
+      link.download = 'story.txt';
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>

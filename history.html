@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>STORYVERSE AI - History</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/history.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar glass wrap">
+
+        <a class="logo" href="{{ url_for('home') }}">
+            <i data-lucide="book-open"></i>
+            STORYVERSE AI
+        </a>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('generate') }}">Generate Story</a>
+            <a class="active" href="{{ url_for('history') }}">History</a>
+        </nav>
+
+        <a class="btn btn-primary" href="{{ url_for('generate') }}">
+            Get Started
+        </a>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="wrap">
+
+        <div class="head">
+
+            <h1>
+                My Story <span>History</span>
+            </h1>
+
+            <div class="stats">
+
+                <p class="glass">
+                    <b id="generated">{{ stories|length }}</b>
+                    Stories Generated
+                </p>
+
+                <p class="glass">
+                    <b id="saved">{{ stories|length }}</b>
+                    Stories Saved
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+
+        <div class="glass tools">
+
+            <input
+                type="search"
+                id="search"
+                placeholder="Search by story title"
+                aria-label="Search by story title"
+            >
+
+            <select id="genre" aria-label="Filter by genre">
+                <option value="">All Genres</option>
+                <option>Fantasy</option>
+                <option>Mystery</option>
+                <option>Adventure</option>
+                <option>Sci-Fi</option>
+                <option>Romance</option>
+                <option>Horror</option>
+            </select>
+
+            <select id="sort" aria-label="Sort">
+                <option value="new">Newest first</option>
+                <option value="old">Oldest first</option>
+            </select>
+
+        </div>
+
+
+        <!-- STORY CARDS -->
+
+        <div class="cards" id="cards">
+
+            {% for story in stories %}
+
+            <article
+                class="glass card story-card"
+                data-title="{{ story.title|default('Untitled Story')|lower }}"
+                data-genre="{{ story.genre|default('Auto Detect') }}"
+                data-date="{{ story.created_at|default('') }}"
+            >
+
+                <h3>
+                    {{ story.title|default('Untitled Story') }}
+                </h3>
+
+                <p class="meta">
+                    {{ story.genre|default('Auto Detect') }}
+                    |
+                    Saved: {{ story.created_at|default('Date not available') }}
+                </p>
+
+                <p class="desc">
+                    {{ story.content|default('No story content available')|striptags|truncate(150) }}
+                </p>
+
+                <div class="row">
+
+                    <a
+                        class="btn small"
+                        href="{{ url_for('view_history_story', story_index=loop.index0) }}"
+                    >
+                        View Story
+                    </a>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- EMPTY STATE -->
+
+        <div class="glass empty" id="empty"
+             {% if stories %}hidden{% endif %}>
+
+            <h2>No Stories Yet</h2>
+
+            <p>
+                Your generated stories will appear here.
+            </p>
+
+            <a class="btn btn-primary" href="{{ url_for('generate') }}">
+                Generate Your First Story
+            </a>
+
+        </div>
+
+
+        <p id="none" class="center" hidden>
+            No stories match your search.
+        </p>
+
+
+        <p class="center" id="new"
+           {% if not stories %}hidden{% endif %}>
+
+            <a class="btn btn-primary" href="{{ url_for('generate') }}">
+                Generate New Story
+            </a>
+
+        </p>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="wrap footer-grid">
+
+            <div>
+
+                <a class="logo" href="{{ url_for('home') }}">
+                    <i data-lucide="book-open"></i>
+                    STORYVERSE AI
+                </a>
+
+                <p>Where imagination becomes story</p>
+
+            </div>
+
+
+            <div>
+
+                <h4>Navigation</h4>
+
+                <div class="links">
+
+                    <a href="{{ url_for('home') }}">Home</a>
+                    <a href="{{ url_for('generate') }}">Generate Story</a>
+                    <a href="{{ url_for('about') }}">About</a>
+                    <a href="{{ url_for('history') }}">History</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="project">
+
+                <h4>Project Information</h4>
+
+                <p>
+                    An AI story generator that classifies,
+                    moderates, writes and validates stories.
+                </p>
+
+            </div>
+
+        </div>
+
+        <p class="copy wrap">
+            © 2026 STORYVERSE AI. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+
+    <script>
+
+        const search = document.getElementById("search");
+        const genre = document.getElementById("genre");
+        const sort = document.getElementById("sort");
+
+        const cards = document.getElementById("cards");
+        const empty = document.getElementById("empty");
+        const none = document.getElementById("none");
+        const newButton = document.getElementById("new");
+
+        function filterStories() {
+
+            const query = search.value.toLowerCase();
+
+            const selectedGenre = genre.value;
+
+            const storyCards = Array.from(
+                document.querySelectorAll(".story-card")
+            );
+
+            storyCards.sort((a, b) => {
+
+                const dateA = a.dataset.date;
+                const dateB = b.dataset.date;
+
+                return sort.value === "new"
+                    ? dateB.localeCompare(dateA)
+                    : dateA.localeCompare(dateB);
+
+            });
+
+            storyCards.forEach(card => {
+
+                const title = card.dataset.title;
+                const cardGenre = card.dataset.genre;
+
+                const matchesSearch = title.includes(query);
+
+                const matchesGenre =
+                    !selectedGenre ||
+                    cardGenre.toLowerCase() === selectedGenre.toLowerCase();
+
+                card.hidden = !(matchesSearch && matchesGenre);
+
+                cards.appendChild(card);
+
+            });
+
+            const visibleCards = storyCards.filter(
+                card => !card.hidden
+            );
+
+            empty.hidden = storyCards.length > 0;
+
+            none.hidden =
+                storyCards.length === 0 ||
+                visibleCards.length > 0;
+
+            newButton.hidden = storyCards.length === 0;
+
+        }
+
+        search.addEventListener("input", filterStories);
+
+        genre.addEventListener("change", filterStories);
+
+        sort.addEventListener("change", filterStories);
+
+        filterStories();
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+    </script>
+
+</body>
+</html>
